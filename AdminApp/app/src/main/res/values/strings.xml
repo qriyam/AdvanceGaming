@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AG Admin</string>
+    <string name="title_dashboard">ড্যাশবোর্ড</string>
+    <string name="title_users">ইউজার্স</string>
+    <string name="title_matches">ম্যাচ</string>
+    <string name="title_notifications">নোটিফিকেশন</string>
+    <string name="title_settings">সেটিংস</string>
+    <string name="action_logout">লগআউট</string>
+</resources>

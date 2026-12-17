@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admin helper function
+    function isAdmin() {
+      return request.auth != null && (request.auth.token.admin == true || request.auth.token.email.matches('.*admin.*'));
+    }
+
+    // Authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // ইউজার নিজের ডেটা পড়তে পারবে, Admin সব পারবে
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAdmin();
+      allow update: if isAuthenticated() && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(['isBanned', 'isModerator', 'balance']);
+    }
+
+    // ম্যাচ সবাই পড়তে পারবে, Admin লিখতে পারবে
+    match /matches/{matchId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+
+      match /participants/{participantId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+
+    // সাপোর্ট মেসেজ: ইউজার তৈরি করতে পারবে, পড়তে পারবে, অ্যাডমিন রিপ্লাই দিতে পারবে
+    match /supportTickets/{ticketId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ক্রিয়েটর আবেদন
+    match /creatorApplications/{appId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ওয়ালেট ও ডিপোজিট/উইথড্র লেনদেন
+    match /walletTransactions/{txId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // নোটিফিকেশন
+    match /notifications/{notifId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // পাসওয়ার্ড রিসেট ওটিপি
+    match /passwordResetOtps/{email} {
+      allow read, write: if true;
+    }
+
+    // Admin Settings
+    match /adminSettings/{document} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

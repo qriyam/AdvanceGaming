@@ -1,0 +1,23 @@
+# Local machine configuration
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Android/Gradle generated files
+.gradle/
+.idea/
+.kotlin/
+**/build/
+captures/
+*.apk
+*.aab
+*.apks
+*.mapping
+mapping.txt
+release.zip
+
+# Local/editor files
+.DS_Store
+*.iml
